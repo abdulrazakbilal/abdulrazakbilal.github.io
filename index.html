@@ -21,7 +21,7 @@
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   <div class="side-photo">
     <div class="orbit"><b></b><b></b></div>
-    <img src="assets/img/profile.png" alt="Abdul Razak Bilal" onerror="this.style.display='none'">
+    <img src="assets/img/profile.png" alt="Abdul Razak Bilal" onerror="this.parentNode.classList.add('noimg');this.remove()">
   </div>
   <h2 class="side-name">Abdul Razak Bilal</h2>
   <p class="side-role"><span id="typed"></span><b class="caret">|</b></p>
@@ -40,6 +40,7 @@
 <section id="top" class="intro">
   <canvas id="cv"></canvas>
   <div class="intro-in">
+    <div class="m-photo"><img src="assets/img/profile.png" alt="Abdul Razak Bilal" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>
     <span class="chip rv">SAP Certified Generative AI Developer</span>
     <h1 class="big rv" style="--i:1">Data, models and agents that <em>ship.</em></h1>
     <p class="lead rv" style="--i:2">B.Tech CSE (AI &amp; ML) at GPREC, Kurnool. I build at the intersection of <b>data science</b>, <b>machine learning</b> and <b>sports analytics</b>, and I deploy what I build.</p>
