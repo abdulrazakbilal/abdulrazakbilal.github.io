@@ -1,281 +1,67 @@
-/* ═══════════════════════════════════════════
-   PORTFOLIO SCRIPT v2 — Abdul Razak Bilal
-   Canvas · Counters · Skill bars · Drag scroll
-═══════════════════════════════════════════ */
+const G='https://github.com/abdulrazakbilal/';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ─── CURSOR ─── */
-const cur  = document.getElementById('cursor');
-const trail = document.getElementById('cursorTrail');
-if (window.matchMedia('(pointer:fine)').matches) {
-  let mx=0,my=0,tx=0,ty=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-  (function loop(){tx+=(mx-tx)*.1;ty+=(my-ty)*.1;trail.style.left=tx+'px';trail.style.top=ty+'px';requestAnimationFrame(loop)})();
-}
+/* Projects and credentials */
+const P=[
+['s6 blue','Voice Khata','Nov 2026','A voice-first point of sale and ledger for small shops. Shopkeepers speak sales, udhaar, stock and expenses; it records them and answers aloud in 11 Indian languages.',[['GitHub',G+'voice-khata']]],
+['s6 lime','WorldSim 2026','Jun 2026','Live World Cup simulator using Elo ratings, Poisson goal models and 10,000 Monte Carlo runs per update, shown in a 9-page dashboard.',[['GitHub',G+'worldsim-2026'],['Live demo','https://worldsim-2026.streamlit.app/']]],
+['s4','Guardian Twin','2026','Privacy-preserving digital twin for home patient monitoring with wearables. Detects falls and anomalies and alerts caregivers in under 10 seconds. Built during my UNT research internship.',[]],
+['s4','Bayyinah Dream Big','May 2026','Free Duolingo-style app for Quranic Arabic with 400+ exercises, streaks, badges, Arabic speech and a global leaderboard.',[['Live demo','https://bayyinah-dream-big.lovable.app']]],
+['s4','Multi-Agent Patent Strategy','Feb 2026','Five cooperating agents for patent retrieval, analysis and strategy on IBM watsonx Orchestrate, with human approval checkpoints.',[]],
+['s3','WASP','Nov 2025','IPL win probability from 130k+ ball-by-ball records, with momentum flips on a live curve.',[['GitHub',G+'wasp-win-probability-project']]],
+['s3','MedIQ','Feb 2026','Quality control for chest X-rays using computer vision, linked to patient metadata.',[['GitHub',G+'MedIQ-Health-Informatics']]],
+['s3','Play11 Prism','May 2025','T20 playing XI optimizer, taken from a notebook to a live web app.',[['GitHub',G+'Optimized-T20-Play-11'],['Live demo','https://play11prism.lovable.app/']]],
+['s3','that32bloke','Nov 2025','Cricket analytics blog with accounts, a CMS and a newsletter.',[['Live demo','https://that32bloke.lovable.app/']]],
+['s4','Ryze Pocket Cashier','Jan 2026','Multi-shop point of sale with inventory and billing, built in one day.',[['Live demo','https://ryze-pocket-cashier.lovable.app/']]],
+['s4','MetroBot','Jan 2026','Metro passenger chatbot using the Gemini API and retrieval-augmented generation.',[]],
+['s4','Applied Data Science Lab','2025 to 2026','Eight WorldQuant University projects: forecasting, classification, clustering and A/B testing.',[['Credential','https://www.credly.com/badges/484dee99-c198-4cdf-843d-a62279ea110e/linked_in_profile']]]];
+const C=[
+['SAP Generative AI Developer','SAP, Dec 2026','https://www.credly.com/badges/4ff45df0-23e8-45bf-a4e3-dbc5e4a44e18'],
+['Machine Learning Foundation','Infosys Springboard, Jan 2026','https://abdulrazakbilal.github.io/certificates/infosys-ml-foundation/'],
+['Applied Data Science Lab','WorldQuant University, Jan 2026','https://www.credly.com/badges/484dee99-c198-4cdf-843d-a62279ea110e/linked_in_profile'],
+['Data Analyst Professional Certificate','Meta on Coursera, Feb 2025','https://www.coursera.org/account/accomplishments/specialization/AOLPO1DIDA57'],
+['Google AI Essentials','Google on Coursera, Aug 2024','https://www.credly.com/badges/2e962897-131e-46c9-8b34-6714f3de8844/linked_in_profile'],
+['Python Programming','HCL GUVI, Aug 2023','https://www.guvi.in/certificate?id=jYJ342Dr1649k1211B']];
+document.getElementById('projects').innerHTML=P.map(p=>`<article class="t ${p[0]} proj"><h3>${p[1]}</h3><span class="yr">${p[2]}</span><p>${p[3]}</p>${p[4].length?`<div class="links">${p[4].map(l=>`<a class="pill" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>`:''}</article>`).join('');
+document.getElementById('certs').innerHTML=C.map(c=>`<li><a href="${c[2]}" target="_blank" rel="noopener"><b>${c[0]}</b><span>${c[1]}</span></a></li>`).join('');
 
-/* ─── SCROLL PROGRESS ─── */
-const prog = document.getElementById('scrollProgress');
-window.addEventListener('scroll',()=>{
-  const pct = window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100;
-  prog.style.width = pct+'%';
-},{passive:true});
+/* Tile spotlight follows the cursor */
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.t');if(!t)return;const b=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-b.left+'px');t.style.setProperty('--my',e.clientY-b.top+'px')});
 
-/* ─── NAVBAR ─── */
-const nav = document.getElementById('navbar');
-window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+/* Kinetic name: letters swell and widen near the cursor, and ripple on their own when it is idle */
+const nm=document.getElementById('name'),words=['Abdul Razak','Bilal'];
+nm.innerHTML=words.map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>c===' '?' ':`<span class="c">${c}</span>`).join('')}</span>`).join('');
+const L=[...nm.querySelectorAll('.c')];let px=null,py=null,last=0;
+nm.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;last=performance.now()});
+nm.addEventListener('pointerleave',()=>{px=null});
+function kin(now){const t=now/1000;
+L.forEach((el,i)=>{let k;
+if(px!==null){const b=el.getBoundingClientRect(),d=Math.hypot(px-(b.left+b.width/2),py-(b.top+b.height/2));k=Math.max(0,1-d/190)}
+else k=.5+.5*Math.sin(t*1.6-i*.55);
+el.style.fontVariationSettings=`"wght" ${Math.round(200+700*k)},"wdth" ${Math.round(75+60*k)}`});
+requestAnimationFrame(kin)}
+if(RM)L.forEach(el=>el.style.fontVariationSettings='"wght" 600,"wdth" 100');else requestAnimationFrame(kin);
 
-/* ─── MOBILE MENU ─── */
-const ham = document.getElementById('hamburger');
-const mob = document.getElementById('mobileMenu');
-ham.addEventListener('click',()=>mob.classList.toggle('open'));
-function closeMobile(){mob.classList.remove('open')}
-
-/* ─── HERO CANVAS — particle grid ─── */
-(function(){
-  const canvas = document.getElementById('heroCanvas');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W,H,dots=[];
-
-  function resize(){
-    W=canvas.width=canvas.offsetWidth;
-    H=canvas.height=canvas.offsetHeight;
-    buildDots();
-  }
-
-  function buildDots(){
-    dots=[];
-    const cols=Math.ceil(W/70), rows=Math.ceil(H/70);
-    for(let r=0;r<rows;r++){
-      for(let c=0;c<cols;c++){
-        dots.push({
-          x:(c+.5)*(W/cols), y:(r+.5)*(H/rows),
-          ox:(c+.5)*(W/cols), oy:(r+.5)*(H/rows),
-          vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3,
-          r: Math.random()<.15 ? 1.5 : .8,
-          a: Math.random()*.5+.15
-        });
-      }
-    }
-  }
-
-  let mouseX=-9999,mouseY=-9999;
-  window.addEventListener('mousemove',e=>{
-    const rect=canvas.getBoundingClientRect();
-    mouseX=e.clientX-rect.left; mouseY=e.clientY-rect.top;
-  });
-
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    dots.forEach(d=>{
-      const dx=mouseX-d.x, dy=mouseY-d.y;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<120){
-        d.x -= dx*.02; d.y -= dy*.02;
-      } else {
-        d.x += (d.ox-d.x)*.04 + d.vx;
-        d.y += (d.oy-d.y)*.04 + d.vy;
-      }
-      ctx.beginPath();
-      ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
-      ctx.fillStyle = `rgba(0,212,164,${d.a})`;
-      ctx.fill();
-    });
-    // draw nearby connections
-    for(let i=0;i<dots.length;i++){
-      for(let j=i+1;j<dots.length;j++){
-        const dx=dots[i].x-dots[j].x, dy=dots[i].y-dots[j].y;
-        const d=Math.sqrt(dx*dx+dy*dy);
-        if(d<90){
-          ctx.beginPath();
-          ctx.moveTo(dots[i].x,dots[i].y);
-          ctx.lineTo(dots[j].x,dots[j].y);
-          ctx.strokeStyle=`rgba(0,212,164,${.08*(1-d/90)})`;
-          ctx.lineWidth=.6;
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  resize();
-  window.addEventListener('resize',resize);
-  draw();
-})();
-
-/* ─── TYPEWRITER ─── */
-const roles = [
-  'Aspiring Data Scientist',
-  'Machine Learning Engineer',
-  'Cricket Analytics Enthusiast',
-  'Hackathon Builder',
-  'Agentic AI Developer',
-];
-const tel = document.getElementById('typedText');
-let ri=0,ci=0,del=false;
-function type(){
-  if(!tel) return;
-  const cur = roles[ri];
-  if(!del){ tel.textContent=cur.slice(0,++ci); if(ci===cur.length){setTimeout(()=>{del=true;type()},2200);return;} }
-  else    { tel.textContent=cur.slice(0,--ci); if(ci===0){del=false;ri=(ri+1)%roles.length;} }
-  setTimeout(type, del?40:72);
-}
-setTimeout(type,900);
-
-/* ─── HERO FADE-UPS ─── */
-document.addEventListener('DOMContentLoaded',()=>{
-  setTimeout(()=>document.querySelectorAll('.fade-up').forEach(el=>el.classList.add('vis')),120);
-});
-
-/* ─── INTERSECTION OBSERVER (scroll reveals) ─── */
-const revObs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
-},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-
-document.querySelectorAll('.reveal-fade,.reveal-up,.reveal-left,.sec-label').forEach(el=>revObs.observe(el));
-
-/* ─── COUNTER ANIMATION ─── */
-function animateCount(el){
-  const target = parseFloat(el.dataset.target);
-  const dec    = parseInt(el.dataset.dec||'0');
-  const suffix = el.dataset.suffix||'';
-  const dur    = 1600;
-  const start  = performance.now();
-  function step(now){
-    const p = Math.min((now-start)/dur,1);
-    const ease = 1-Math.pow(1-p,3);
-    const val = target*ease;
-    el.textContent = (dec>0 ? val.toFixed(dec) : Math.floor(val)) + suffix;
-    if(p<1) requestAnimationFrame(step);
-    else el.textContent = (dec>0 ? target.toFixed(dec) : target) + suffix;
-  }
-  requestAnimationFrame(step);
-}
-const countObs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.hstat-n').forEach(animateCount);
-      countObs.unobserve(e.target);
-    }
-  });
-},{threshold:.5});
-const statsRow = document.querySelector('.hero-stats-row');
-if(statsRow) countObs.observe(statsRow);
-
-/* ─── SKILL BAR ANIMATION ─── */
-const barObs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.sbar-fill').forEach(bar=>{
-        setTimeout(()=>{ bar.style.width = bar.dataset.w+'%'; },100);
-      });
-      barObs.unobserve(e.target);
-    }
-  });
-},{threshold:.2});
-const skillSection = document.querySelector('#skills');
-if(skillSection) barObs.observe(skillSection);
-
-/* ─── PROJECT CAROUSEL — drag + nav ─── */
-(function(){
-  const track = document.getElementById('projTrack');
-  const dotsC = document.getElementById('projDots');
-  const btnL  = document.getElementById('pLeft');
-  const btnR  = document.getElementById('pRight');
-  if(!track) return;
-
-  const cards = track.querySelectorAll('.pcard');
-  const total = cards.length;
-  let current = 0;
-  let isDragging=false, startX=0, startScroll=0;
-
-  // build dots
-  cards.forEach((_,i)=>{
-    const d=document.createElement('div');
-    d.className='pdot'+(i===0?' active':'');
-    d.addEventListener('click',()=>goTo(i));
-    dotsC.appendChild(d);
-  });
-
-  function getCardW(){
-    return cards[0].offsetWidth + 20; // gap
-  }
-
-  function goTo(idx){
-    current = Math.max(0,Math.min(idx,total-1));
-    const offset = current * getCardW();
-    track.style.transform = `translateX(-${offset}px)`;
-    document.querySelectorAll('.pdot').forEach((d,i)=>d.classList.toggle('active',i===current));
-  }
-
-  if(btnL) btnL.addEventListener('click',()=>goTo(current-1));
-  if(btnR) btnR.addEventListener('click',()=>goTo(current+1));
-
-  // keyboard
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft') goTo(current-1);
-    if(e.key==='ArrowRight') goTo(current+1);
-  });
-
-  // drag
-  track.addEventListener('mousedown',e=>{isDragging=true;startX=e.pageX;startScroll=current*getCardW();track.style.transition='none';});
-  window.addEventListener('mousemove',e=>{
-    if(!isDragging) return;
-    const dx = startX-e.pageX;
-    track.style.transform=`translateX(-${startScroll+dx}px)`;
-  });
-  window.addEventListener('mouseup',e=>{
-    if(!isDragging) return;
-    isDragging=false;
-    track.style.transition='transform .45s cubic-bezier(.4,0,.2,1)';
-    const dx=startX-e.pageX;
-    if(dx>50) goTo(current+1);
-    else if(dx<-50) goTo(current-1);
-    else goTo(current);
-  });
-
-  // touch
-  let touchX=0;
-  track.addEventListener('touchstart',e=>{touchX=e.touches[0].pageX;},{passive:true});
-  track.addEventListener('touchend',e=>{
-    const dx=touchX-e.changedTouches[0].pageX;
-    if(dx>40) goTo(current+1);
-    else if(dx<-40) goTo(current-1);
-  });
-})();
-
-/* ─── SMOOTH SCROLL ─── */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const id=a.getAttribute('href');
-    if(id==='#') return;
-    const t=document.querySelector(id);
-    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});}
-  });
-});
-
-/* ─── ACTIVE NAV ─── */
-const navLinks=document.querySelectorAll('.nav-links a');
-const sections=document.querySelectorAll('section[id]');
-const secObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const id=e.target.id;
-      navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
-    }
-  });
-},{threshold:.4});
-sections.forEach(s=>secObs.observe(s));
-
-/* ─── STAGGER GRID REVEALS ─── */
-const gridObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.reveal-up,.reveal-fade').forEach((el,i)=>{
-        el.style.setProperty('--rd',i*.07+'s');
-        setTimeout(()=>el.classList.add('vis'),i*70);
-      });
-      gridObs.unobserve(e.target);
-    }
-  });
-},{threshold:.06});
-document.querySelectorAll('.certs-grid,.exp-list,.skills-layout,.about-grid').forEach(el=>gridObs.observe(el));
+/* Signal: one line that morphs between the shapes of my projects */
+const S=[
+['Win probability, from WASP',(x,t)=>.5+.3*Math.sin(5.2*x+.8+t*.25)*(.35+x)+.08*Math.sin(17*x-t*.4)],
+['Monte Carlo fan, from WorldSim',(x,t,i)=>.5+(i-3)*.058*Math.pow(x,1.15)+.035*x*Math.sin(9*x+i*1.7+t*.3)],
+['Heartbeat, from Guardian Twin',(x,t)=>{const p=((x*3-t*.12)%1+1)%1,g=(c,w,h)=>h*Math.exp(-Math.pow((p-c)/w,2));return .55+g(.18,.03,.05)-g(.36,.008,.09)+g(.4,.01,.38)-g(.44,.012,.2)+g(.68,.05,.08)}],
+['Voice, from Voice Khata',(x,t)=>.5+.3*Math.pow(Math.sin(Math.PI*x),2)*(.45+.55*Math.sin(6*x+t*.4))*Math.sin(70*x-t*3)]];
+const cv=document.getElementById('sig'),cx=cv.getContext('2d'),pick=document.getElementById('pick');
+let cur=0,prev=0,mix=1,mx=-1,T=0,auto;
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>go(i,true);pick.appendChild(b)});
+function go(i,user){if(i===cur)return;prev=cur;cur=i;mix=0;mark();if(user){clearInterval(auto);auto=setInterval(()=>go((cur+1)%S.length),6000)}}
+function mark(){[...pick.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur))}
+function fit(){const r=devicePixelRatio||1,b=cv.getBoundingClientRect();cv.width=b.width*r;cv.height=b.height*r;cx.setTransform(r,0,0,r,0,0)}
+function draw(){const w=cv.clientWidth,h=cv.clientHeight;cx.clearRect(0,0,w,h);
+const fan=cur===1||(prev===1&&mix<1),n=fan?7:1,e=mix*mix*(3-2*mix);
+cx.lineJoin='round';cx.lineCap='round';cx.lineWidth=3;cx.strokeStyle='#2D3BFF';
+for(let i=0;i<n;i++){cx.beginPath();cx.globalAlpha=n>1?(i===3?1:.3):1;
+for(let q=0;q<=w;q+=2){const x=q/w,j=fan?i:0,v=S[cur][1](x,T,j),u=S[prev][1](x,T,j),f=u+(v-u)*e,d=mx<0?0:.05*Math.exp(-Math.pow((x-mx)/.07,2)),yy=h-Math.min(.95,Math.max(.05,f+d))*h;q?cx.lineTo(q,yy):cx.moveTo(q,yy)}
+cx.stroke()}cx.globalAlpha=1}
+function loop(){T+=.016;if(mix<1)mix=Math.min(1,mix+.025);draw();if(!RM)requestAnimationFrame(loop)}
+cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=(e.clientX-b.left)/b.width});
+cv.addEventListener('pointerleave',()=>mx=-1);
+addEventListener('resize',()=>{fit();draw()});
+fit();mark();loop();if(!RM)auto=setInterval(()=>go((cur+1)%S.length),6000);
