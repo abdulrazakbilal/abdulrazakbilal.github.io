@@ -5,7 +5,7 @@ Personal portfolio website hosted at [abdulrazakbilal.github.io](https://abdulra
 ## 🚀 Deployment (GitHub Pages)
 
 1. **Create repo** named exactly `abdulrazakbilal.github.io` on GitHub
-2. **Add your resume PDF** named `Abdul_Razak_Bilal_Resume.pdf` to the root folder
+2. **Add your resume PDF** named `AbdulRazakBilalResume.pdf` to the root folder
 3. **Push all files** to the `main` branch:
 
 ```bash
@@ -27,7 +27,7 @@ abdulrazakbilal.github.io/
 ├── index.html                      ← Main portfolio page
 ├── style.css                       ← All styles
 ├── script.js                       ← Interactions & animations
-├── Abdul_Razak_Bilal_Resume.pdf    ← Your resume (add this!)
+├── AbdulRazakBilalResume.pdf    ← Your resume (add this!)
 └── README.md
 ```
 
@@ -49,5 +49,5 @@ All colors are in CSS variables at the top of `style.css`:
 
 ## 📄 Resume
 
-Place your resume PDF as `Abdul_Razak_Bilal_Resume.pdf` in the root directory.
+Place your resume PDF as `AbdulRazakBilalResume.pdf` in the root directory.
 Both "View Resume" and "Download PDF" buttons link to this file.
