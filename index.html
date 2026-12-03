@@ -2,67 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abdul Razak Bilal | AI &amp; ML Engineer</title>
-<meta name="description" content="AI and ML engineer and SAP Certified Generative AI Developer. Data science, generative AI, multi-agent systems and sports analytics.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%232D3BFF'/><path d='M12 62 Q30 15 48 55 T88 36' fill='none' stroke='%23D6FF3D' stroke-width='10' stroke-linecap='round'/></svg>">
+<meta name="description" content="AI and ML engineer, SAP Certified Generative AI Developer. Data science, generative AI, multi-agent systems and sports analytics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%230D0F1F'/><path d='M14 64 Q30 14 48 56 T88 34' fill='none' stroke='%23C8FF3D' stroke-width='11' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
-<header><a class="logo" href="#top">ARB</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class="pill solid" href="AbdulRazakBilalResume.pdf" target="_blank" rel="noopener">Resume</a></nav></header>
+<div class="progress" id="prog"></div>
+<div class="cur" id="cur"></div>
+<div class="ring" id="ring"></div>
 
-<main id="top" class="bento">
-<section class="t s8 r2 hero">
-<h1 id="name" aria-label="Abdul Razak Bilal">Abdul Razak Bilal</h1>
-<p class="lede">I find the signal in cricket scorecards, health wearables, shop ledgers and language, then build it into something people can use.</p>
-<span class="chip">Open to full-time roles and internships</span>
+<aside class="side" id="side">
+  <a class="logo" href="#top">ARB<i>.</i></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <div class="side-photo">
+    <div class="orbit"><b></b><b></b></div>
+    <img src="assets/img/profile.png" alt="Abdul Razak Bilal" onerror="this.style.display='none'">
+  </div>
+  <h2 class="side-name">Abdul Razak Bilal</h2>
+  <p class="side-role"><span id="typed"></span><b class="caret">|</b></p>
+  <nav id="nav" aria-label="Main">
+    <a href="#top">Intro</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="side-foot">
+    <span class="chip live"><i></i>Open to full-time roles and internships</span>
+    <div class="soc"><a href="https://linkedin.com/in/abdul-razak-bilal/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/abdulrazakbilal" target="_blank" rel="noopener">GitHub</a><a href="mailto:abdulrazakbilal32@gmail.com">Email</a></div>
+    <a class="btn lime" href="AbdulRazakBilalResume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</aside>
+
+<main>
+<section id="top" class="intro">
+  <canvas id="cv"></canvas>
+  <div class="intro-in">
+    <span class="chip rv">SAP Certified Generative AI Developer</span>
+    <h1 class="big rv" style="--i:1">Data, models and agents that <em>ship.</em></h1>
+    <p class="lead rv" style="--i:2">B.Tech CSE (AI &amp; ML) at GPREC, Kurnool. I build at the intersection of <b>data science</b>, <b>machine learning</b> and <b>sports analytics</b>, and I deploy what I build.</p>
+    <div class="cta rv" style="--i:3"><a class="btn" href="#projects">View my work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <div class="stats rv" style="--i:4" id="stats">
+      <div><span class="n" data-t="8.28" data-d="2">0</span><span class="l">CGPA</span></div>
+      <div><span class="n" data-t="500" data-s="+">0</span><span class="l">Problems solved</span></div>
+      <div><span class="n" data-t="6" data-s="">0</span><span class="l">Certifications</span></div>
+      <div><span class="n" data-t="4" data-s="K+">0</span><span class="l">LinkedIn followers</span></div>
+    </div>
+  </div>
 </section>
 
-<figure class="t s4 photo"><img src="assets/img/profile.png" alt="Portrait of Abdul Razak Bilal" onerror="this.remove()"></figure>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
-<a class="t s4 blue sap" href="https://www.credly.com/badges/4ff45df0-23e8-45bf-a4e3-dbc5e4a44e18" target="_blank" rel="noopener">
-<span class="small">Certified, December 2026</span>
-<strong>SAP Generative AI Developer</strong>
-<span class="small">View the badge on Credly</span></a>
+<section id="about" class="sec">
+  <p class="label rv">About</p>
+  <h2 class="title rv">Turning data into <em>working products.</em></h2>
+  <div class="two">
+    <div>
+      <p class="rv">I’m a B.Tech student specializing in AI &amp; ML at G. Pulla Reddy Engineering College, Kurnool. My journey started with curiosity about patterns, in cricket scorecards, in business data, in the world around me.</p>
+      <p class="rv" style="--i:1">Through internships, hackathons and personal projects I’ve built a toolkit spanning data analysis, machine learning, computer vision and agentic AI. I don’t just build models, I build tools that create real impact.</p>
+      <p class="rv" style="--i:2">Away from the keyboard I read cricket analytics, make AI art as ARB AI Arts, and think about how to explain complex ideas simply.</p>
+      <div class="tags rv" style="--i:3"><span>Data Scientist</span><span>ML Engineer</span><span>Cricket Analyst</span><span>Hackathon Builder</span><span>AI Art Creator</span><span>Vibe Coder</span></div>
+    </div>
+    <div>
+      <div class="card info rv">
+        <p><span>Location</span>Kurnool, Andhra Pradesh</p><p><span>Degree</span>B.Tech CSE (AI &amp; ML)</p><p><span>College</span>GPREC, Kurnool</p>
+        <p><span>CGPA</span><b class="acc">8.28 / 10</b></p><p><span>Languages</span>English, Urdu, Telugu</p><p><span>Interests</span>Cricket, AI art, analytics</p>
+      </div>
+      <div class="edu rv" style="--i:1">
+        <div><i></i><b>B.Tech, CSE (AI &amp; ML)</b><span>GPREC, Kurnool</span><small>2024 to 2027, CGPA 8.28</small></div>
+        <div><i></i><b>Diploma, Computer Engineering</b><span>Brindavan Institute of Technology and Science</span><small>2021 to 2024, 95.78%</small></div>
+        <div><i></i><b>SSC, Secondary School</b><span>Sri Lakshmi High School</span><small>2011 to 2021, 10.0 GPA</small></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="t s8 sigt" aria-label="Signals from my projects">
-<canvas id="sig" role="img" aria-label="Animated line that morphs between signals from my projects"></canvas>
-<div class="pick" id="pick" role="group" aria-label="Choose a signal"></div></section>
+<section id="skills" class="sec alt">
+  <p class="label rv">Skills</p>
+  <h2 class="title rv">Technical <em>arsenal.</em></h2>
+  <div class="skills" id="skillGrid"></div>
+</section>
 
-<section class="t s4 lime facts"><p><b>8.28</b>CGPA, B.Tech CSE (AI &amp; ML)</p><p><b>500+</b>coding problems solved</p><p><b>4,000+</b>people follow my work on LinkedIn</p></section>
+<section id="projects" class="sec">
+  <div class="head"><div><p class="label rv">Projects</p><h2 class="title rv">Things I’ve <em>built.</em></h2></div>
+  <div class="arrows"><button id="pl" aria-label="Previous">&#8592;</button><button id="pr" aria-label="Next">&#8594;</button></div></div>
+  <div class="track" id="track" tabindex="0" aria-label="Projects, scroll or drag horizontally"></div>
+  <div class="pbar"><i id="pfill"></i></div>
+</section>
 
-<h2 id="work" class="sec">Work</h2>
-<div id="projects" class="contents"></div>
+<section id="experience" class="sec alt">
+  <p class="label rv">Experience</p>
+  <h2 class="title rv">Where I’ve <em>worked.</em></h2>
+  <div class="tl" id="exp"></div>
+</section>
 
-<h2 id="path" class="sec">Experience and education</h2>
-<article class="t s4"><h3>Research Intern</h3><p class="small">University of North Texas, May to Jun 2026</p><p>Worked under Dr. Pretom Roy Ovi on Guardian Twin: wearable data pipelines, anomaly detection and caregiver alerts.</p></article>
-<article class="t s4"><h3>Team Lead and AI Architect</h3><p class="small">IBM Dev Day Hackathon, 2026</p><p>Led five people and designed a five-agent patent strategy system on watsonx Orchestrate.</p></article>
-<article class="t s4"><h3>Data Analytics Intern</h3><p class="small">iTUX Solutions, Dec 2023 to May 2024</p><p>Built Power BI dashboards and training material for non-technical teams.</p></article>
-<article class="t s6"><h3>B.Tech, Computer Science (AI &amp; ML)</h3><p class="small">G. Pulla Reddy Engineering College, 2024 to 2027</p><p>CGPA 8.28.</p></article>
-<article class="t s6"><h3>Diploma, Computer Engineering</h3><p class="small">Brindavan Institute of Technology and Science, 2021 to 2024</p><p>95.78%.</p></article>
+<section id="credentials" class="sec">
+  <p class="label rv">Credentials</p>
+  <h2 class="title rv">Certifications &amp; <em>badges.</em></h2>
+  <div class="certs" id="certs"></div>
+</section>
 
-<h2 id="skills" class="sec">Skills and credentials</h2>
-<section class="t s7"><h3>What I work with</h3>
-<dl class="skills">
-<dt>Programming</dt><dd>Python, Java (Basics), MySQL, SQLite</dd>
-<dt>Data and ML</dt><dd>Pandas, NumPy, Scikit-learn, XGBoost, OpenCV, Computer Vision, GARCH</dd>
-<dt>Generative AI</dt><dd>SAP Generative AI Hub and AI Launchpad, IBM watsonx, Gemini API, Groq API, RAG, prompt engineering, multi-agent systems</dd>
-<dt>Tools</dt><dd>Streamlit, Supabase, Power BI, Jupyter, GitHub</dd>
-<dt>Outside work</dt><dd>Cricket and football analytics, and AI art as ARB AI Arts on Instagram</dd></dl></section>
-<section class="t s5"><h3>Credentials</h3><ul id="certs" class="certs"></ul></section>
-
-<section id="contact" class="t s12 ink">
-<h2 class="mail-h">Let’s build something.</h2>
-<a class="mail" href="mailto:abdulrazakbilal32@gmail.com">abdulrazakbilal32@gmail.com</a>
-<p class="links"><a class="pill" href="https://linkedin.com/in/abdul-razak-bilal/" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://github.com/abdulrazakbilal" target="_blank" rel="noopener">GitHub</a><a class="pill" href="tel:+918712994151">+91 87129 94151</a><a class="pill lime-p" href="AbdulRazakBilalResume.pdf" target="_blank" rel="noopener">Download resume</a></p></section>
-</main>
+<section id="contact" class="sec dark">
+  <p class="label rv">Contact</p>
+  <h2 class="title rv">Let’s <em>connect.</em></h2>
+  <p class="rv lead">Open to full-time roles and internships in data science, ML, generative AI and analytics, especially sports analytics. I respond fast.</p>
+  <a class="mail rv" href="mailto:abdulrazakbilal32@gmail.com">abdulrazakbilal32@gmail.com</a>
+  <div class="cta rv">
+    <a class="btn lime" href="AbdulRazakBilalResume.pdf" target="_blank" rel="noopener">View resume</a>
+    <a class="btn ghost light" href="AbdulRazakBilalResume.pdf" download>Download PDF</a>
+    <a class="btn ghost light" href="https://linkedin.com/in/abdul-razak-bilal/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost light" href="https://github.com/abdulrazakbilal" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost light" href="tel:+918712994151">+91 87129 94151</a>
+  </div>
+</section>
 <footer>Designed and built by Abdul Razak Bilal, 2026. Kurnool, India.</footer>
-</div>
+</main>
 <script src="script.js"></script>
 </body>
 </html>
