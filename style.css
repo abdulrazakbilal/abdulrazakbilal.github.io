@@ -142,3 +142,9 @@ footer{padding:26px 6vw;background:var(--ink);color:#8187A8;font-size:.86rem;bor
 .cc.first .lg{padding:0;border:0;background:transparent;width:64px;height:64px;border-radius:14px}
 .cc.first .lg img{border-radius:14px}
 .logo-b{padding:10px;overflow:hidden}.logo-b img{width:100%;height:100%;object-fit:contain}
+
+/* profile photo: sidebar on desktop, intro on mobile, initials if the file is missing */
+.m-photo{display:none}
+.noimg::after{content:'ARB';color:var(--lime);font:800 1.7rem var(--fd)}
+.side-photo.noimg{display:grid;place-items:center}
+@media(max-width:1000px){.m-photo{display:block;position:relative;width:116px;height:116px;border-radius:50%;border:3px solid var(--lime);background:var(--ink);overflow:hidden}.m-photo img{width:100%;height:100%;object-fit:cover}.m-photo.noimg{display:grid;place-items:center}}
