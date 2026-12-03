@@ -135,3 +135,10 @@ footer{padding:26px 6vw;background:var(--ink);color:#8187A8;font-size:.86rem;bor
 }
 @media(max-width:560px){.exp{grid-template-columns:1fr}.stats{gap:18px 30px}.n{font-size:1.7rem}.cta .btn{flex:1 1 100%}.pc{padding:22px}.arrows{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* provider logos */
+.cc .lg{background:#fff;border:1px solid var(--line);padding:9px;overflow:hidden}
+.cc .lg img{width:100%;height:100%;object-fit:contain}
+.cc.first .lg{padding:0;border:0;background:transparent;width:64px;height:64px;border-radius:14px}
+.cc.first .lg img{border-radius:14px}
+.logo-b{padding:10px;overflow:hidden}.logo-b img{width:100%;height:100%;object-fit:contain}
